@@ -103,10 +103,10 @@ function notFoundImage() {
       >
         <Star size={40} color={GOLD} />
         <div style={{ display: "flex", fontSize: 36, fontWeight: 700, color: TEXT }}>
-          Card not found
+          Carte introuvable
         </div>
         <div style={{ display: "flex", fontSize: 18, color: MUTED }}>
-          This loyalty card link is invalid or no longer active.
+          Ce lien de carte de fidélité est invalide ou expiré.
         </div>
       </div>
     ),
@@ -181,7 +181,7 @@ export async function GET(
                   color: MUTED,
                 }}
               >
-                LOYALTY CARD
+                CARTE DE FIDÉLITÉ
               </div>
             </div>
           </div>
@@ -204,7 +204,7 @@ export async function GET(
                   color: MUTED,
                 }}
               >
-                CARD HOLDER
+                TITULAIRE
               </div>
               <div
                 style={{
@@ -320,8 +320,8 @@ export async function GET(
             >
               <div style={{ display: "flex", color: MUTED }}>
                 {rewardReady
-                  ? "Card complete!"
-                  : `${remaining} more ${remaining === 1 ? "stamp" : "stamps"} to go`}
+                  ? "Carte complète !"
+                  : `Encore ${remaining} ${remaining === 1 ? "tampon" : "tampons"}`}
               </div>
               <div style={{ display: "flex", color: GOLD, fontWeight: 600 }}>
                 {progressPct}%
@@ -353,7 +353,7 @@ export async function GET(
                   letterSpacing: 2,
                 }}
               >
-                REWARD UNLOCKED — {card.reward_description}
+                RÉCOMPENSE DÉBLOQUÉE — {card.reward_description}
               </div>
               <Star size={20} color={BG} />
             </div>
@@ -378,7 +378,7 @@ export async function GET(
                   color: MUTED,
                 }}
               >
-                YOUR REWARD
+                VOTRE RÉCOMPENSE
               </div>
               <div
                 style={{

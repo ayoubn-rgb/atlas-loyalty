@@ -57,7 +57,7 @@ export default function CustomerDetailsPanel({
           <button
             onClick={onClose}
             className="text-[#8A8070] hover:text-[#F0EAE0] transition-colors mt-1"
-            aria-label="Close panel"
+            aria-label="Fermer le panneau"
           >
             <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
               <path
@@ -82,7 +82,7 @@ export default function CustomerDetailsPanel({
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
               </svg>
-              Loading history…
+              Chargement de l&apos;historique…
             </div>
           )}
 
@@ -94,7 +94,7 @@ export default function CustomerDetailsPanel({
                   <p className="text-xl font-bold text-[#C9A96E] tabular-nums">
                     {details.totalVisits}
                   </p>
-                  <p className="text-xs text-[#8A8070]">Total visits</p>
+                  <p className="text-xs text-[#8A8070]">Visites total</p>
                 </div>
                 <div className="rounded-xl bg-[#1E1E1E] border border-[#2A2520] p-3 text-center">
                   <p className="text-xl font-bold text-[#F0EAE0] tabular-nums">
@@ -103,23 +103,23 @@ export default function CustomerDetailsPanel({
                       /{stampsRequired}
                     </span>
                   </p>
-                  <p className="text-xs text-[#8A8070]">Current card</p>
+                  <p className="text-xs text-[#8A8070]">Carte actuelle</p>
                 </div>
                 <div className="rounded-xl bg-[#4CAF7D]/10 border border-[#4CAF7D]/30 p-3 text-center">
                   <p className="text-xl font-bold text-[#4CAF7D] tabular-nums">
                     {details.rewards.length}
                   </p>
-                  <p className="text-xs text-[#8A8070]">Rewards</p>
+                  <p className="text-xs text-[#8A8070]">Récompenses</p>
                 </div>
               </div>
 
               {/* Rewards history */}
               <section>
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-[#8A8070] mb-2">
-                  Rewards history
+                  Historique des récompenses
                 </h3>
                 {details.rewards.length === 0 ? (
-                  <p className="text-sm text-[#8A8070]">No rewards earned yet.</p>
+                  <p className="text-sm text-[#8A8070]">Aucune récompense obtenue pour l&apos;instant.</p>
                 ) : (
                   <ul className="space-y-2">
                     {details.rewards.map((r) => (
@@ -128,7 +128,7 @@ export default function CustomerDetailsPanel({
                         className="flex items-center justify-between rounded-lg bg-[#4CAF7D]/10 border border-[#4CAF7D]/30 px-3 py-2"
                       >
                         <span className="text-sm text-[#4CAF7D] flex items-center gap-1.5">
-                          <span aria-hidden>🎉</span> Reward earned
+                          <span aria-hidden>🎉</span> Récompense obtenue
                         </span>
                         <span className="text-xs text-[#8A8070] tabular-nums">
                           {formatDateTime(r.created_at)}
@@ -142,10 +142,10 @@ export default function CustomerDetailsPanel({
               {/* Stamp history */}
               <section>
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-[#8A8070] mb-2">
-                  Stamp history ({details.stamps.length})
+                  Historique des tampons ({details.stamps.length})
                 </h3>
                 {details.stamps.length === 0 ? (
-                  <p className="text-sm text-[#8A8070]">No stamps yet.</p>
+                  <p className="text-sm text-[#8A8070]">Aucun tampon pour l&apos;instant.</p>
                 ) : (
                   <ul className="divide-y divide-[#2A2520]/60">
                     {details.stamps.map((s, i) => (
@@ -157,7 +157,7 @@ export default function CustomerDetailsPanel({
                           <span className="w-5 h-5 rounded-full bg-[#C9A96E]/15 border border-[#C9A96E]/40 text-[#C9A96E] text-[10px] font-bold flex items-center justify-center tabular-nums">
                             {details.stamps.length - i}
                           </span>
-                          Stamp
+                          Tampon
                         </span>
                         <span className="text-xs text-[#8A8070] tabular-nums">
                           {formatDateTime(s.created_at)}

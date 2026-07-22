@@ -9,14 +9,14 @@ async function getContext() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
+  if (!user) throw new Error("Non autorisé");
 
   const { data: business } = await supabase
     .from("businesses")
     .select("id, name")
     .eq("owner_email", user.email!)
     .single();
-  if (!business) throw new Error("Business not found");
+  if (!business) throw new Error("Commerce introuvable");
 
   return { supabase, user, business };
 }
@@ -29,7 +29,7 @@ export async function updateBusinessProfile(
   const { supabase, business } = await getContext();
 
   const name = ((formData.get("name") as string) ?? "").trim();
-  if (!name) return { error: "Business name is required." };
+  if (!name) return { error: "Le nom du commerce est requis." };
 
   const logoUrl = ((formData.get("logo_url") as string) ?? "").trim() || null;
 
@@ -55,11 +55,11 @@ export async function updateCardSettings(
   const rewardDescription = (
     (formData.get("reward_description") as string) ?? ""
   ).trim();
-  if (!rewardDescription) return { error: "Reward description is required." };
+  if (!rewardDescription) return { error: "La description de la récompense est requise." };
 
   const stampsRaw = Number(formData.get("stamps_required"));
   if (!Number.isInteger(stampsRaw) || stampsRaw < 3 || stampsRaw > 30) {
-    return { error: "Stamps required must be between 3 and 30." };
+    return { error: "Le nombre de tampons requis doit être entre 3 et 30." };
   }
 
   const { error } = await supabase
@@ -88,10 +88,10 @@ export async function changePassword(
   const confirmPassword = (formData.get("confirmPassword") as string) ?? "";
 
   if (newPassword.length < 8) {
-    return { error: "Password must be at least 8 characters." };
+    return { error: "Le mot de passe doit contenir au moins 8 caractères." };
   }
   if (newPassword !== confirmPassword) {
-    return { error: "Passwords do not match." };
+    return { error: "Les mots de passe ne correspondent pas." };
   }
 
   const { error } = await supabase.auth.updateUser({ password: newPassword });
@@ -109,7 +109,7 @@ export async function deleteAccount(
 
   const confirmName = ((formData.get("confirmName") as string) ?? "").trim();
   if (confirmName !== business.name) {
-    return { error: "The name you typed does not match your business name." };
+    return { error: "Le nom saisi ne correspond pas au nom de votre commerce." };
   }
 
   // Deletes the business row; customers, stamps and rewards follow
@@ -125,7 +125,7 @@ export async function deleteAccount(
   if (!deleted || deleted.length === 0) {
     return {
       error:
-        "Nothing was deleted — the businesses DELETE policy is missing. Run supabase/fix_delete_policy.sql in the Supabase SQL Editor.",
+        "Aucune suppression effectuée — la politique DELETE sur businesses est manquante. Exécutez supabase/fix_delete_policy.sql dans l'éditeur SQL Supabase.",
     };
   }
 

@@ -8,7 +8,7 @@ function fail(message: string): never {
 }
 
 const NETWORK_ERROR_MSG =
-  "Could not reach the authentication server. Please check your connection and try again.";
+  "Impossible de joindre le serveur d'authentification. Vérifiez votre connexion et réessayez.";
 
 // supabase-js returns network failures as AuthRetryableFetchError
 // ("fetch failed") instead of throwing — detect and rephrase them.
@@ -28,7 +28,7 @@ export async function signupAction(formData: FormData) {
   const businessName = (formData.get("businessName") as string).trim();
 
   if (!email || !password || !businessName) {
-    fail("Please fill in all fields.");
+    fail("Veuillez remplir tous les champs.");
   }
 
   let user = null;
@@ -44,13 +44,13 @@ export async function signupAction(formData: FormData) {
     fail(NETWORK_ERROR_MSG);
   }
 
-  if (!user) fail("Could not create account. Please try again.");
+  if (!user) fail("Impossible de créer le compte. Veuillez réessayer.");
 
   // No session means email confirmation is required — the businesses
   // insert below needs an authenticated session to pass RLS.
   if (!session) {
     fail(
-      "Account created — please confirm your email, then sign in to finish setup."
+      "Compte créé — veuillez confirmer votre email, puis vous connecter pour finaliser l'installation."
     );
   }
 
@@ -62,8 +62,8 @@ export async function signupAction(formData: FormData) {
   if (insertError) {
     fail(
       insertError.code === "23505"
-        ? "A business is already registered with this email. Try signing in instead."
-        : `Account created, but setting up your business failed: ${insertError.message}`
+        ? "Un commerce est déjà enregistré avec cet email. Essayez plutôt de vous connecter."
+        : `Compte créé, mais l'installation de votre commerce a échoué : ${insertError.message}`
     );
   }
 

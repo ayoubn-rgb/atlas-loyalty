@@ -5,8 +5,9 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your loyalty card — Atlas Loyalty",
-  description: "View your digital loyalty card, stamps, and reward progress.",
+  title: "Votre carte de fidélité — Atlas Loyalty",
+  description:
+    "Consultez votre carte de fidélité digitale, vos tampons et votre progression vers la récompense.",
 };
 
 // ── Design tokens (match the landing page) ───────────────────
@@ -88,7 +89,7 @@ function CardShell({ children }: { children: React.ReactNode }) {
 function PoweredBy() {
   return (
     <p className="text-center text-xs text-[#8A8070]">
-      Powered by{" "}
+      Propulsé par{" "}
       <span className="font-semibold text-[#C9A96E]">Atlas Loyalty</span>
     </p>
   );
@@ -103,10 +104,10 @@ function NotFoundCard() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0015.803 15.803z" />
           </svg>
         </div>
-        <h1 className="text-lg font-bold text-[#F0EAE0]">Card not found</h1>
+        <h1 className="text-lg font-bold text-[#F0EAE0]">Carte introuvable</h1>
         <p className="text-sm text-[#8A8070] leading-relaxed">
-          This loyalty card link is invalid or no longer active. Ask the
-          business for a fresh link.
+          Ce lien de carte de fidélité est invalide ou expiré. Demandez un
+          nouveau lien au commerce.
         </p>
       </div>
       <PoweredBy />
@@ -152,7 +153,7 @@ export default async function CardPage({
               {card.business_name}
             </p>
             <p className="text-[10px] uppercase tracking-[0.25em] text-[#8A8070]">
-              Loyalty card
+              Carte de fidélité
             </p>
           </div>
         </div>
@@ -162,7 +163,7 @@ export default async function CardPage({
           <div className="flex items-end justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs text-[#8A8070] uppercase tracking-wide">
-                Card holder
+                Titulaire
               </p>
               <p className="font-semibold text-lg text-[#F0EAE0] mt-0.5 truncate">
                 {card.name}
@@ -217,8 +218,8 @@ export default async function CardPage({
             <div className="flex items-center justify-between text-xs">
               <span className="text-[#8A8070]">
                 {rewardReady
-                  ? "Card complete!"
-                  : `${remaining} more ${remaining === 1 ? "stamp" : "stamps"} to go`}
+                  ? "Carte complète !"
+                  : `Encore ${remaining} ${remaining === 1 ? "tampon" : "tampons"}`}
               </span>
               <span className="text-[#C9A96E] font-medium tabular-nums">
                 {progressPct}%
@@ -230,17 +231,17 @@ export default async function CardPage({
           {rewardReady ? (
             <div className="rounded-xl bg-[#C9A96E] p-4 text-center space-y-1 shadow-[0_0_30px_rgba(201,169,110,0.3)]">
               <p className="font-extrabold text-[#0A0A0A] text-sm uppercase tracking-wide">
-                ✦ Reward unlocked! ✦
+                ✦ Récompense débloquée ! ✦
               </p>
               <p className="text-xs text-[#0A0A0A]/80 leading-relaxed">
-                Show this card at {card.business_name} to claim:{" "}
+                Présentez cette carte chez {card.business_name} pour recevoir :{" "}
                 <span className="font-bold">{card.reward_description}</span>
               </p>
             </div>
           ) : (
             <div className="rounded-xl bg-[#0A0A0A] border border-[#2A2520] p-4 text-center">
               <p className="text-[10px] text-[#8A8070] font-medium uppercase tracking-[0.25em]">
-                Your reward
+                Votre récompense
               </p>
               <p className="text-sm font-semibold text-[#C9A96E] mt-1.5">
                 {card.reward_description}
@@ -252,7 +253,7 @@ export default async function CardPage({
           {(card.rewards_earned ?? 0) > 0 && (
             <p className="text-center text-xs text-[#8A8070]">
               <span className="text-[#C9A96E]">★</span> {card.rewards_earned}{" "}
-              {card.rewards_earned === 1 ? "reward" : "rewards"} earned so far
+              {card.rewards_earned === 1 ? "récompense obtenue" : "récompenses obtenues"}
             </p>
           )}
         </div>

@@ -14,6 +14,7 @@ import NewCustomerModal from "./NewCustomerModal";
 import WaBadge from "./WaBadge";
 import WhatsAppButton from "./WhatsAppButton";
 import { buildWhatsAppUrl } from "./whatsappLink";
+import { useT } from "@/lib/i18n";
 import type { LookupResult } from "./types";
 
 // ── Sub-components ───────────────────────────────────────────
@@ -79,6 +80,7 @@ export default function StampPanel({
   rewardDescription: string;
 }) {
   const router = useRouter();
+  const t = useT();
   const [phone, setPhone] = useState("");
   const [lookup, setLookup] = useState<LookupResult | "not_found" | "loading" | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -151,7 +153,7 @@ export default function StampPanel({
     startTransition(async () => {
       addOptimisticCount(1);
       showToast(
-        `Stamped! ${foundCustomer.name} — ${nextCount}/${stampsRequired}`,
+        `Tamponné ! ${foundCustomer.name} — ${nextCount}/${stampsRequired}`,
         false,
         false
       );
@@ -159,7 +161,7 @@ export default function StampPanel({
       const result = await addStamp(foundCustomer.id);
 
       if (result.error) {
-        showToast(`Failed to add stamp: ${result.error}`, false, false);
+        showToast(`Échec du tampon : ${result.error}`, false, false);
         return;
       }
 
@@ -173,14 +175,14 @@ export default function StampPanel({
       });
       if (result.reward || isRewardOnNext) {
         showToast(
-          `🎉 Reward earned by ${foundCustomer.name}! Card has been reset.`,
+          `🎉 Récompense obtenue par ${foundCustomer.name} ! Carte remise à zéro.`,
           true,
           result.whatsappSent,
           waLink
         );
       } else {
         showToast(
-          `Stamped! ${foundCustomer.name} — ${nextCount}/${stampsRequired}`,
+          `Tamponné ! ${foundCustomer.name} — ${nextCount}/${stampsRequired}`,
           false,
           result.whatsappSent,
           waLink
@@ -201,14 +203,14 @@ export default function StampPanel({
           className={`flex items-center gap-2.5 rounded-xl bg-[#161616] border border-[#2A2520] border-l-4 px-4 py-3 text-sm font-medium ${
             toast.reward
               ? "border-l-[#4CAF7D] text-[#F0EAE0]"
-              : toast.message.startsWith("Failed")
+              : toast.message.startsWith("Échec")
                 ? "border-l-red-500 text-red-400"
                 : "border-l-[#C9A96E] text-[#F0EAE0]"
           }`}
         >
           {toast.reward ? (
             <span className="text-base">🎉</span>
-          ) : toast.message.startsWith("Failed") ? (
+          ) : toast.message.startsWith("Échec") ? (
             <svg className="w-4 h-4 shrink-0 text-red-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
             </svg>
@@ -227,7 +229,7 @@ export default function StampPanel({
         {/* Phone input */}
         <div className="flex-1">
           <label className="block text-sm font-medium text-[#F0EAE0] mb-1.5">
-            Customer phone number
+            {t("dashCustomerPhone")}
           </label>
           <div className="relative">
             <input
@@ -256,7 +258,7 @@ export default function StampPanel({
             <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
               <path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" />
             </svg>
-            New customer
+            {t("dashNewCustomer")}
           </button>
         </div>
       </div>
@@ -265,7 +267,7 @@ export default function StampPanel({
       {lookup === "loading" && (
         <div className="flex items-center gap-2 text-sm text-[#8A8070]">
           <Spinner />
-          Looking up customer…
+          {t("dashLookupLoading")}
         </div>
       )}
 
@@ -273,14 +275,14 @@ export default function StampPanel({
       {lookup === "not_found" && phone.trim() && (
         <div className="flex items-center justify-between rounded-xl bg-[#1E1E1E] border border-[#2A2520] px-4 py-3">
           <p className="text-sm text-[#8A8070]">
-            No customer found for{" "}
+            {t("dashNotFoundFor")}{" "}
             <span className="font-mono font-medium text-[#F0EAE0]">{phone}</span>
           </p>
           <button
             onClick={() => setShowModal(true)}
             className="text-sm font-semibold text-[#C9A96E] hover:text-[#E8D5B0] transition-colors underline underline-offset-2"
           >
-            Add them
+            {t("dashAddThem")}
           </button>
         </div>
       )}
@@ -300,7 +302,7 @@ export default function StampPanel({
                   /{foundCustomer.stampsRequired}
                 </span>
               </p>
-              <p className="text-xs text-[#8A8070]">stamps</p>
+              <p className="text-xs text-[#8A8070]">{t("dashStampsSuffix")}</p>
             </div>
           </div>
 
@@ -314,10 +316,10 @@ export default function StampPanel({
             {isPending ? (
               <>
                 <Spinner className="w-4 h-4" />
-                Adding stamp…
+                {t("dashAddingStamp")}
               </>
             ) : (
-              "Add stamp"
+              t("dashAddStamp")
             )}
           </button>
         </div>
@@ -332,7 +334,7 @@ export default function StampPanel({
             setShowModal(false);
             setPhone("");
             setLookup(null);
-            showToast("Customer added successfully!", false, whatsappSent);
+            showToast("Client ajouté !", false, whatsappSent);
             router.refresh();
           }}
         />

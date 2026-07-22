@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { signupAction } from "./actions";
+import LanguageToggle from "@/components/LanguageToggle";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = { title: "Sign up — Atlas Loyalty" };
+export const metadata = { title: "Créer un compte — Atlas Loyalty" };
 
 export default async function SignupPage({
   searchParams,
@@ -10,19 +12,22 @@ export default async function SignupPage({
 }) {
   const params = await searchParams;
   const errorMessage = params.error ? decodeURIComponent(params.error) : null;
+  const { t } = await getT();
 
   return (
     <main
       data-dark
       className="min-h-screen flex items-center justify-center bg-[#0A0A0A] text-[#F0EAE0] px-4 py-12 font-[family-name:var(--font-geist-sans)] antialiased relative overflow-hidden"
     >
-      {/* Gold radial glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.1),transparent_65%)]" />
       </div>
 
+      <div className="absolute top-4 right-4 z-10">
+        <LanguageToggle />
+      </div>
+
       <div className="w-full max-w-md space-y-6 relative">
-        {/* Brand */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-[#C9A96E] flex items-center justify-center shadow-[0_0_20px_rgba(201,169,110,0.25)]">
@@ -39,12 +44,8 @@ export default async function SignupPage({
               Atlas Loyalty
             </span>
           </Link>
-          <h1 className="mt-6 text-2xl font-bold text-[#F0EAE0]">
-            Create your account
-          </h1>
-          <p className="mt-1 text-sm text-[#8A8070]">
-            Set up your loyalty card system in 30 seconds.
-          </p>
+          <h1 className="mt-6 text-2xl font-bold text-[#F0EAE0]">{t("signupTitle")}</h1>
+          <p className="mt-1 text-sm text-[#8A8070]">{t("signupSubtitle")}</p>
         </div>
 
         <div className="bg-[#161616] rounded-2xl border border-[#2A2520] p-8">
@@ -57,7 +58,7 @@ export default async function SignupPage({
           <form action={signupAction} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-[#F0EAE0] mb-1.5">
-                Business name
+                {t("businessNameLabel")}
               </label>
               <input
                 name="businessName"
@@ -65,28 +66,28 @@ export default async function SignupPage({
                 required
                 autoFocus
                 autoComplete="off"
-                placeholder="e.g. Café Atlas"
+                placeholder={t("businessNamePlaceholder")}
                 className="w-full rounded-xl bg-[#1E1E1E] border border-[#2A2520] px-3 py-2.5 text-sm placeholder:text-[#8A8070]/60 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/60 focus:border-transparent transition-shadow"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-[#F0EAE0] mb-1.5">
-                Email address
+                {t("emailLabel")}
               </label>
               <input
                 name="email"
                 type="email"
                 required
                 autoComplete="off"
-                placeholder="you@business.com"
+                placeholder={t("emailPlaceholder")}
                 className="w-full rounded-xl bg-[#1E1E1E] border border-[#2A2520] px-3 py-2.5 text-sm placeholder:text-[#8A8070]/60 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/60 focus:border-transparent transition-shadow"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-[#F0EAE0] mb-1.5">
-                Password
+                {t("passwordLabel")}
               </label>
               <input
                 name="password"
@@ -94,7 +95,7 @@ export default async function SignupPage({
                 required
                 minLength={8}
                 autoComplete="off"
-                placeholder="At least 8 characters"
+                placeholder={t("signupPasswordPlaceholder")}
                 className="w-full rounded-xl bg-[#1E1E1E] border border-[#2A2520] px-3 py-2.5 text-sm placeholder:text-[#8A8070]/60 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/60 focus:border-transparent transition-shadow"
               />
             </div>
@@ -103,18 +104,18 @@ export default async function SignupPage({
               type="submit"
               className="w-full rounded-xl bg-[#C9A96E] py-2.5 text-sm font-bold text-[#0A0A0A] hover:bg-[#d8bc85] transition-colors mt-2 shadow-[0_0_30px_rgba(201,169,110,0.2)]"
             >
-              Create account →
+              {t("signupSubmit")}
             </button>
           </form>
         </div>
 
         <p className="text-center text-sm text-[#8A8070]">
-          Already have an account?{" "}
+          {t("signupBottomPrompt")}{" "}
           <Link
             href="/login"
             className="font-semibold text-[#C9A96E] hover:text-[#d8bc85] transition-colors"
           >
-            Sign in
+            {t("signupBottomLink")}
           </Link>
         </p>
       </div>

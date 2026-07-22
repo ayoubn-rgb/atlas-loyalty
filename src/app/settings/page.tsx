@@ -3,9 +3,11 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/login/actions";
 import SettingsForm from "./SettingsForm";
+import LanguageToggle from "@/components/LanguageToggle";
+import { getT } from "@/lib/i18n-server";
 import type { Business } from "@/app/dashboard/types";
 
-export const metadata = { title: "Settings — Atlas Loyalty" };
+export const metadata = { title: "Paramètres — Atlas Loyalty" };
 
 function StarIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -17,6 +19,7 @@ function StarIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default async function SettingsPage() {
   const supabase = await createClient();
+  const { t } = await getT();
 
   const {
     data: { user },
@@ -60,22 +63,23 @@ export default async function SettingsPage() {
                 {business.name}
               </Link>
               <span className="text-[#2A2520]">/</span>
-              <span className="text-[#8A8070]">Settings</span>
+              <span className="text-[#8A8070]">{t("settings")}</span>
             </div>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
+            <LanguageToggle />
             <Link
               href="/dashboard"
               className="text-xs text-[#8A8070] hover:text-[#F0EAE0] transition-colors"
             >
-              ← Back to dashboard
+              ← {t("backToDashboard")}
             </Link>
             <form action={logout}>
               <button
                 type="submit"
                 className="text-xs text-[#8A8070] hover:text-[#F0EAE0] transition-colors"
               >
-                Sign out
+                {t("signOut")}
               </button>
             </form>
           </div>
@@ -85,12 +89,9 @@ export default async function SettingsPage() {
       <main className="max-w-3xl mx-auto px-6 py-10">
         <div className="mb-8">
           <h1 className="text-xl font-bold text-[#F0EAE0]">
-            Business settings
+            {t("settingsPageTitle")}
           </h1>
-          <p className="mt-1 text-sm text-[#8A8070]">
-            Changes take effect immediately across your dashboard and customer
-            cards.
-          </p>
+          <p className="mt-1 text-sm text-[#8A8070]">{t("settingsIntro")}</p>
         </div>
 
         <SettingsForm

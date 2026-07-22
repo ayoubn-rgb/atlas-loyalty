@@ -12,7 +12,7 @@ async function getContext() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
+  if (!user) throw new Error("Non autorisé");
 
   // Explicit email filter — works even if RLS my_business_id() hasn't resolved yet
   const { data: business } = await supabase
@@ -20,7 +20,7 @@ async function getContext() {
     .select("id, name, stamps_required, reward_description")
     .eq("owner_email", user.email!)
     .single();
-  if (!business) throw new Error("Business not found");
+  if (!business) throw new Error("Commerce introuvable");
 
   return { supabase, business };
 }
@@ -187,7 +187,7 @@ export async function createCustomer(
   if (error) {
     const msg =
       error.code === "23505"
-        ? "A customer with this phone number already exists."
+        ? "Un client avec ce numéro existe déjà."
         : error.message;
     return { whatsappSent: false, error: msg };
   }
@@ -221,7 +221,7 @@ export async function updateCustomer(
     return {
       error:
         updateError.code === "23505"
-          ? "Another customer already uses this phone number."
+          ? "Un autre client utilise déjà ce numéro."
           : updateError.message,
     };
   }

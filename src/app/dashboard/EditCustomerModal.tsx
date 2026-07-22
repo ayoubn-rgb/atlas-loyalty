@@ -49,11 +49,11 @@ export default function EditCustomerModal({
     >
       <div className="w-full max-w-sm bg-[#161616] border border-[#2A2520] rounded-2xl shadow-2xl p-6 space-y-5 text-[#F0EAE0]">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#F0EAE0]">Edit customer</h2>
+          <h2 className="text-lg font-semibold text-[#F0EAE0]">Modifier le client</h2>
           <button
             onClick={onClose}
             className="text-[#8A8070] hover:text-[#F0EAE0] transition-colors"
-            aria-label="Close"
+            aria-label="Fermer"
           >
             <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
               <path
@@ -68,7 +68,7 @@ export default function EditCustomerModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-[#F0EAE0] mb-1">
-              Full name
+              Nom complet
             </label>
             <input
               name="name"
@@ -81,7 +81,7 @@ export default function EditCustomerModal({
           </div>
           <div>
             <label className="block text-sm font-medium text-[#F0EAE0] mb-1">
-              Phone number
+              Numéro de téléphone
             </label>
             <input
               name="phone"
@@ -96,7 +96,7 @@ export default function EditCustomerModal({
           {/* Manual stamp override */}
           <div>
             <label className="block text-sm font-medium text-[#F0EAE0] mb-1">
-              Stamps on current card
+              Tampons sur la carte actuelle
             </label>
             <div className="flex items-center gap-3">
               <button
@@ -104,7 +104,7 @@ export default function EditCustomerModal({
                 onClick={() => setStampCount((c) => Math.max(0, c - 1))}
                 disabled={stampCount <= 0}
                 className="w-9 h-9 rounded-lg bg-[#1E1E1E] border border-[#2A2520] text-[#8A8070] hover:text-[#F0EAE0] hover:border-[#C9A96E]/40 disabled:opacity-40 transition-colors text-lg leading-none"
-                aria-label="Decrease stamps"
+                aria-label="Retirer un tampon"
               >
                 −
               </button>
@@ -121,13 +121,13 @@ export default function EditCustomerModal({
                 }
                 disabled={stampCount >= stampsRequired}
                 className="w-9 h-9 rounded-lg bg-[#1E1E1E] border border-[#2A2520] text-[#8A8070] hover:text-[#F0EAE0] hover:border-[#C9A96E]/40 disabled:opacity-40 transition-colors text-lg leading-none"
-                aria-label="Increase stamps"
+                aria-label="Ajouter un tampon"
               >
                 +
               </button>
             </div>
             <p className="mt-1 text-xs text-[#8A8070]">
-              Manual override — no WhatsApp message is sent.
+              Ajustement manuel — aucun message WhatsApp envoyé.
             </p>
           </div>
 
@@ -143,14 +143,14 @@ export default function EditCustomerModal({
               onClick={onClose}
               className="flex-1 rounded-lg border border-[#2A2520] bg-[#1E1E1E] py-2 text-sm font-medium text-[#8A8070] hover:text-[#F0EAE0] hover:bg-[#0A0A0A] transition-colors"
             >
-              Cancel
+              Annuler
             </button>
             <button
               type="submit"
               disabled={isPending}
               className="flex-1 rounded-lg bg-[#C9A96E] py-2 text-sm font-bold text-[#0A0A0A] hover:bg-[#E8D5B0] disabled:opacity-60 transition-colors"
             >
-              {isPending ? "Saving…" : "Save changes"}
+              {isPending ? "Enregistrement…" : "Enregistrer les modifications"}
             </button>
           </div>
         </form>

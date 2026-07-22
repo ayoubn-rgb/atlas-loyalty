@@ -122,7 +122,7 @@ export default function SettingsForm({
           if (result?.error) {
             showToast(result.error, true);
           } else {
-            showToast("Settings saved ✓");
+            showToast("Paramètres enregistrés ✓");
             afterSuccess?.(form);
           }
         } finally {
@@ -134,7 +134,6 @@ export default function SettingsForm({
 
   return (
     <div className="space-y-6">
-      {/* Toast */}
       {toast && (
         <div
           role="status"
@@ -148,16 +147,16 @@ export default function SettingsForm({
         </div>
       )}
 
-      {/* ── 1. Business profile ─────────────────────────────── */}
+      {/* ── 1. Profil du commerce ───────────────────────────── */}
       <Section
-        title="Business profile"
-        description="Your name and logo, shown on the dashboard and customer cards."
+        title="Profil du commerce"
+        description="Votre nom et logo, affichés sur votre tableau de bord et sur les cartes clients."
       >
         <form
           onSubmit={submit("profile", updateBusinessProfile)}
           className="space-y-4"
         >
-          <Field label="Business name">
+          <Field label="Nom du commerce">
             <input
               name="name"
               type="text"
@@ -169,8 +168,8 @@ export default function SettingsForm({
           </Field>
 
           <Field
-            label="Logo URL"
-            hint="Optional. Direct link to a square PNG or JPG."
+            label="URL du logo"
+            hint="Optionnel. Lien direct vers une image PNG ou JPG carrée."
           >
             <div className="flex items-start gap-3">
               <input
@@ -189,7 +188,7 @@ export default function SettingsForm({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={logoUrl.trim()}
-                  alt="Logo preview"
+                  alt="Aperçu du logo"
                   onError={() => setLogoBroken(true)}
                   className="h-11 w-11 rounded-xl object-cover border border-[#2A2520] shrink-0"
                 />
@@ -201,7 +200,7 @@ export default function SettingsForm({
             </div>
             {logoBroken && (
               <p className="text-xs text-red-400">
-                This URL doesn&apos;t load as an image.
+                Cette URL ne se charge pas comme une image.
               </p>
             )}
           </Field>
@@ -212,15 +211,15 @@ export default function SettingsForm({
             className={`${goldBtnCls} inline-flex items-center gap-2`}
           >
             {pendingSection === "profile" && <Spinner />}
-            Save profile
+            Enregistrer le profil
           </button>
         </form>
       </Section>
 
-      {/* ── 2. Loyalty card settings ────────────────────────── */}
+      {/* ── 2. Carte de fidélité ────────────────────────────── */}
       <Section
-        title="Loyalty card"
-        description="What customers earn and how many stamps it takes."
+        title="Carte de fidélité"
+        description="Ce que vos clients gagnent et le nombre de tampons nécessaires."
       >
         <form
           onSubmit={submit("card", updateCardSettings, () =>
@@ -229,8 +228,8 @@ export default function SettingsForm({
           className="space-y-4"
         >
           <Field
-            label="Reward description"
-            hint='Shown on the card, e.g. "Un échantillon exclusif offert".'
+            label="Description de la récompense"
+            hint={'Affichée sur la carte, ex. "Un échantillon exclusif offert".'}
           >
             <input
               name="reward_description"
@@ -243,8 +242,8 @@ export default function SettingsForm({
           </Field>
 
           <Field
-            label="Stamps required"
-            hint="Number of stamps needed to earn the reward (3–30)."
+            label="Tampons requis"
+            hint="Nombre de tampons pour obtenir la récompense (3–30)."
           >
             <input
               name="stamps_required"
@@ -264,32 +263,33 @@ export default function SettingsForm({
             className={`${goldBtnCls} inline-flex items-center gap-2`}
           >
             {pendingSection === "card" && <Spinner />}
-            Save card settings
+            Enregistrer la carte
           </button>
         </form>
 
-        {/* Card image preview */}
+        {/* Aperçu de la carte */}
         <div className="pt-2 border-t border-[#2A2520] space-y-2">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#8A8070]">
-            Card preview
+            Aperçu de la carte
           </p>
           {previewCustomerId ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={`/api/card-image/${previewCustomerId}?v=${previewBump}`}
-              alt="Loyalty card preview"
+              alt="Aperçu de la carte de fidélité"
               className="w-full rounded-xl border border-[#2A2520]"
             />
           ) : (
             <p className="text-sm text-[#8A8070]">
-              Add your first customer to see a live preview of their card.
+              Ajoutez votre premier client pour voir un aperçu en direct de sa
+              carte.
             </p>
           )}
         </div>
       </Section>
 
-      {/* ── 3. Account ──────────────────────────────────────── */}
-      <Section title="Account" description="Your login credentials.">
+      {/* ── 3. Compte ───────────────────────────────────────── */}
+      <Section title="Compte" description="Vos identifiants de connexion.">
         <Field label="Email">
           <input
             type="email"
@@ -305,25 +305,25 @@ export default function SettingsForm({
           className="space-y-4"
         >
           <div className="grid sm:grid-cols-2 gap-4">
-            <Field label="New password">
+            <Field label="Nouveau mot de passe">
               <input
                 name="newPassword"
                 type="password"
                 required
                 minLength={8}
                 autoComplete="new-password"
-                placeholder="At least 8 characters"
+                placeholder="Au moins 8 caractères"
                 className={inputCls}
               />
             </Field>
-            <Field label="Confirm password">
+            <Field label="Confirmer le mot de passe">
               <input
                 name="confirmPassword"
                 type="password"
                 required
                 minLength={8}
                 autoComplete="new-password"
-                placeholder="Repeat the password"
+                placeholder="Répéter le mot de passe"
                 className={inputCls}
               />
             </Field>
@@ -335,24 +335,22 @@ export default function SettingsForm({
             className={`${goldBtnCls} inline-flex items-center gap-2`}
           >
             {pendingSection === "password" && <Spinner />}
-            Update password
+            Mettre à jour le mot de passe
           </button>
         </form>
       </Section>
 
-      {/* ── 4. Danger zone ──────────────────────────────────── */}
+      {/* ── 4. Zone dangereuse ──────────────────────────────── */}
       <Section
-        title="Danger zone"
-        description="Deleting your account removes your business, all customers, stamps and rewards. This cannot be undone."
+        title="Zone dangereuse"
+        description="La suppression du compte retire votre commerce, tous les clients, tampons et récompenses. Action irréversible."
         danger
       >
         <form
           onSubmit={submit("delete", deleteAccount)}
           className="space-y-4"
         >
-          <Field
-            label={`Type "${business.name}" to confirm`}
-          >
+          <Field label={`Tapez "${business.name}" pour confirmer`}>
             <input
               name="confirmName"
               type="text"
@@ -370,7 +368,7 @@ export default function SettingsForm({
             className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             {pendingSection === "delete" && <Spinner />}
-            Delete account permanently
+            Supprimer le compte définitivement
           </button>
         </form>
       </Section>

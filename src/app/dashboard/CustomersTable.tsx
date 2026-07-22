@@ -8,6 +8,7 @@ import CustomerDetailsPanel from "./CustomerDetailsPanel";
 import WaBadge from "./WaBadge";
 import WhatsAppButton from "./WhatsAppButton";
 import { buildWhatsAppUrl } from "./whatsappLink";
+import { useT } from "@/lib/i18n";
 import type { CustomerWithStamps } from "./types";
 
 // ── Sub-components ───────────────────────────────────────────
@@ -34,24 +35,32 @@ function TrashIcon() {
   );
 }
 
-function StatusBadge({ stampCount, stampsRequired }: { stampCount: number; stampsRequired: number }) {
+function StatusBadge({
+  stampCount,
+  stampsRequired,
+  t,
+}: {
+  stampCount: number;
+  stampsRequired: number;
+  t: (k: "badgeRewardReady" | "badgeNew" | "badgeActive") => string;
+}) {
   if (stampCount >= stampsRequired) {
     return (
       <span className="inline-flex items-center gap-1 rounded-full bg-[#4CAF7D]/15 border border-[#4CAF7D]/40 px-2.5 py-0.5 text-xs font-medium text-[#4CAF7D]">
-        <span>★</span> Reward ready
+        <span>★</span> {t("badgeRewardReady")}
       </span>
     );
   }
   if (stampCount === 0) {
     return (
       <span className="inline-flex items-center rounded-full bg-[#1E1E1E] border border-[#2A2520] px-2.5 py-0.5 text-xs font-medium text-[#8A8070]">
-        New
+        {t("badgeNew")}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center rounded-full bg-[#C9A96E]/10 border border-[#C9A96E]/40 px-2.5 py-0.5 text-xs font-medium text-[#C9A96E]">
-      Active
+      {t("badgeActive")}
     </span>
   );
 }
@@ -82,6 +91,8 @@ function ConfirmDialog({
   title,
   message,
   confirmLabel,
+  cancelLabel,
+  deletingLabel,
   isPending,
   onConfirm,
   onCancel,
@@ -89,6 +100,8 @@ function ConfirmDialog({
   title: string;
   message: string;
   confirmLabel: string;
+  cancelLabel: string;
+  deletingLabel: string;
   isPending: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -112,14 +125,14 @@ function ConfirmDialog({
             onClick={onCancel}
             className="flex-1 rounded-lg border border-[#2A2520] bg-[#1E1E1E] py-2 text-sm font-medium text-[#8A8070] hover:text-[#F0EAE0] transition-colors"
           >
-            Cancel
+            {cancelLabel}
           </button>
           <button
             onClick={onConfirm}
             disabled={isPending}
             className="flex-1 rounded-lg bg-red-600 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60 transition-colors"
           >
-            {isPending ? "Deleting…" : confirmLabel}
+            {isPending ? deletingLabel : confirmLabel}
           </button>
         </div>
       </div>
@@ -154,6 +167,7 @@ type RowProps = {
   onDelete: () => void;
   onEdit: () => void;
   onShowDetails: () => void;
+  t: ReturnType<typeof useT>;
 };
 
 function CustomerRow({
@@ -168,6 +182,7 @@ function CustomerRow({
   onDelete,
   onEdit,
   onShowDetails,
+  t,
 }: RowProps) {
   function handleRowClick(e: React.MouseEvent) {
     if ((e.target as HTMLElement).closest("button, input, a")) return;
@@ -187,7 +202,7 @@ function CustomerRow({
           checked={isSelected}
           onChange={onToggleSelect}
           className="w-4 h-4 rounded border-[#2A2520] bg-[#1E1E1E] text-[#C9A96E] focus:ring-[#C9A96E]/50 focus:ring-offset-0 cursor-pointer accent-[#C9A96E]"
-          aria-label={`Select ${customer.name}`}
+          aria-label={`Sélectionner ${customer.name}`}
         />
       </td>
       <td className="py-3.5 pr-3">
@@ -195,7 +210,7 @@ function CustomerRow({
           <button
             onClick={onShowDetails}
             className="text-sm font-medium text-[#F0EAE0] hover:text-[#C9A96E] hover:underline underline-offset-2 transition-colors text-left"
-            title="View history"
+            title="Voir l'historique"
           >
             {customer.name}
           </button>
@@ -206,7 +221,7 @@ function CustomerRow({
         <StampMiniBar count={customer.stampCount} total={stampsRequired} />
       </td>
       <td className="px-3 py-3.5">
-        <StatusBadge stampCount={customer.stampCount} stampsRequired={stampsRequired} />
+        <StatusBadge stampCount={customer.stampCount} stampsRequired={stampsRequired} t={t} />
       </td>
       <td className="py-3.5 pl-3 pr-6 text-right">
         {toast ? (
@@ -225,8 +240,8 @@ function CustomerRow({
               onClick={onUnstamp}
               disabled={isPending || customer.stampCount <= 0}
               className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#1E1E1E] border border-[#2A2520] text-[#8A8070] hover:text-[#F0EAE0] hover:border-[#C9A96E]/40 disabled:opacity-40 transition-colors text-sm leading-none"
-              title="Remove one stamp"
-              aria-label={`Remove stamp from ${customer.name}`}
+              title="Retirer un tampon"
+              aria-label={`Retirer un tampon à ${customer.name}`}
             >
               −
             </button>
@@ -241,15 +256,15 @@ function CustomerRow({
                   …
                 </>
               ) : (
-                "+ Stamp"
+                t("tableStamp")
               )}
             </button>
             <button
               onClick={onDelete}
               disabled={isPending}
               className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#1E1E1E] border border-red-900/50 text-red-400 hover:bg-red-950/40 hover:border-red-700 disabled:opacity-40 transition-colors"
-              title="Delete customer"
-              aria-label={`Delete ${customer.name}`}
+              title="Supprimer le client"
+              aria-label={`Supprimer ${customer.name}`}
             >
               <TrashIcon />
             </button>
@@ -276,6 +291,7 @@ export default function CustomersTable({
   rewardDescription,
 }: Props) {
   const router = useRouter();
+  const t = useT();
   const [search, setSearch] = useState("");
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [rowToasts, setRowToasts] = useState<Record<string, RowToast>>({});
@@ -339,7 +355,7 @@ export default function CustomersTable({
       applyOptimistic({ type: "delta", id: customer.id, delta: 1 });
       setRowToast(
         customer.id,
-        isRewardOnNext ? "🎉 Reward!" : `${nextCount}/${stampsRequired}`,
+        isRewardOnNext ? "🎉 Récompense !" : `${nextCount}/${stampsRequired}`,
         false,
         false
       );
@@ -348,9 +364,9 @@ export default function CustomersTable({
         const result = await addStamp(customer.id);
 
         if (result.error) {
-          setRowToast(customer.id, "Error: " + result.error, true, false);
+          setRowToast(customer.id, "Erreur : " + result.error, true, false);
         } else {
-          const msg = result.reward ? "🎉 Reward earned!" : `${nextCount}/${stampsRequired}`;
+          const msg = result.reward ? "🎉 Récompense obtenue !" : `${nextCount}/${stampsRequired}`;
           const waLink = buildWhatsAppUrl({
             customerName: customer.name,
             customerPhone: customer.phone,
@@ -380,7 +396,7 @@ export default function CustomersTable({
       try {
         const result = await removeStamp(customer.id);
         if (result.error) {
-          setRowToast(customer.id, "Error: " + result.error, true, false);
+          setRowToast(customer.id, "Erreur : " + result.error, true, false);
         } else {
           router.refresh();
         }
@@ -400,7 +416,7 @@ export default function CustomersTable({
         if (result.error) {
           setConfirming(null);
           const first = ids[0];
-          if (first) setRowToast(first, "Error: " + result.error, true, false);
+          if (first) setRowToast(first, "Erreur : " + result.error, true, false);
         } else {
           setConfirming(null);
           setSelected((prev) => {
@@ -455,7 +471,7 @@ export default function CustomersTable({
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-[#2A2520] gap-4">
         <h2 className="text-sm font-semibold text-[#F0EAE0] shrink-0">
-          Customers{" "}
+          {t("tableCustomers")}{" "}
           <span className="text-[#8A8070] font-normal">({customers.length})</span>
         </h2>
 
@@ -463,20 +479,23 @@ export default function CustomersTable({
         {selectedCount > 0 && (
           <div className="flex items-center gap-3 flex-1 justify-center">
             <span className="text-xs text-[#8A8070]">
-              {selectedCount} selected
+              {selectedCount}{" "}
+              {selectedCount > 1
+                ? t("tableBulkSelectedPlural")
+                : t("tableBulkSelected")}
             </span>
             <button
               onClick={() => setConfirming([...selected])}
               className="inline-flex items-center gap-1.5 rounded-lg bg-red-950/40 border border-red-900/60 px-3 py-1.5 text-xs font-medium text-red-400 hover:bg-red-950/70 transition-colors"
             >
               <TrashIcon />
-              Delete selected
+              {t("tableBulkDelete")}
             </button>
             <button
               onClick={() => setSelected(new Set())}
               className="text-xs text-[#8A8070] hover:text-[#F0EAE0] transition-colors"
             >
-              Clear
+              {t("tableBulkClear")}
             </button>
           </div>
         )}
@@ -487,7 +506,7 @@ export default function CustomersTable({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             autoComplete="off"
-            placeholder="Search name or phone…"
+            placeholder={t("tableSearch")}
             className="rounded-lg bg-[#1E1E1E] border border-[#2A2520] pl-8 pr-3 py-1.5 text-xs placeholder:text-[#8A8070]/60 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/60 focus:border-transparent w-52"
           />
           <svg
@@ -501,9 +520,7 @@ export default function CustomersTable({
 
       {filtered.length === 0 ? (
         <div className="px-6 py-12 text-center text-sm text-[#8A8070]">
-          {search
-            ? "No customers match your search."
-            : "No customers yet — add your first one above."}
+          {search ? t("tableNoMatch") : t("tableEmpty")}
         </div>
       ) : (
         <div className="overflow-x-auto">
@@ -516,13 +533,13 @@ export default function CustomersTable({
                     checked={allFilteredSelected}
                     onChange={toggleSelectAll}
                     className="w-4 h-4 rounded border-[#2A2520] bg-[#1E1E1E] text-[#C9A96E] focus:ring-[#C9A96E]/50 focus:ring-offset-0 cursor-pointer accent-[#C9A96E]"
-                    aria-label="Select all customers"
+                    aria-label="Sélectionner tous les clients"
                   />
                 </th>
-                <th className="py-3 pr-3">Customer</th>
-                <th className="px-3 py-3">Stamps</th>
-                <th className="px-3 py-3">Status</th>
-                <th className="py-3 pl-3 pr-6 text-right">Actions</th>
+                <th className="py-3 pr-3">{t("tableHeaderCustomer")}</th>
+                <th className="px-3 py-3">{t("tableHeaderStamps")}</th>
+                <th className="px-3 py-3">{t("tableHeaderStatus")}</th>
+                <th className="py-3 pl-3 pr-6 text-right">{t("tableHeaderActions")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2A2520]/60">
@@ -540,6 +557,7 @@ export default function CustomersTable({
                   onDelete={() => setConfirming([c.id])}
                   onEdit={() => setEditing(c)}
                   onShowDetails={() => setDetails(c)}
+                  t={t}
                 />
               ))}
             </tbody>
@@ -569,21 +587,19 @@ export default function CustomersTable({
 
       {confirming && (
         <ConfirmDialog
-          title={
-            confirming.length === 1 ? "Delete customer?" : "Delete customers?"
-          }
+          title={confirming.length === 1 ? t("confirmDeleteOne") : t("confirmDeleteMany")}
           message={
             confirming.length === 1
-              ? `This permanently deletes ${
-                  confirmingCustomers[0]?.name ?? "this customer"
-                }, including all their stamps and rewards. This cannot be undone.`
-              : `This permanently deletes ${confirming.length} customers, including all their stamps and rewards. This cannot be undone.`
+              ? `${confirmingCustomers[0]?.name ?? ""}`
+              : `${confirming.length}`
           }
           confirmLabel={
             confirming.length === 1
-              ? "Delete"
-              : `Delete ${confirming.length} customers`
+              ? t("confirmDelete")
+              : `${t("confirmDelete")} (${confirming.length})`
           }
+          cancelLabel={t("confirmCancel")}
+          deletingLabel={t("confirmDeleting")}
           isPending={deletePending}
           onConfirm={() => handleDelete(confirming)}
           onCancel={() => setConfirming(null)}

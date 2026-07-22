@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { login } from "./actions";
+import LanguageToggle from "@/components/LanguageToggle";
+import { getT } from "@/lib/i18n-server";
 
-export const metadata = { title: "Sign in — Atlas Loyalty" };
+export const metadata = { title: "Se connecter — Atlas Loyalty" };
 
 export default async function LoginPage({
   searchParams,
@@ -9,17 +11,17 @@ export default async function LoginPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const params = await searchParams;
+  const { t } = await getT();
 
-  const errorMessages: Record<string, string> = {
-    invalid_credentials: "Invalid email or password.",
-    signup_failed: "Could not create account. Try a different email.",
-    auth_callback_failed: "Authentication failed. Please try again.",
-    network:
-      "Could not reach the authentication server. Please check your connection and try again.",
+  const errorMap: Record<string, string> = {
+    invalid_credentials: t("loginErrInvalid"),
+    signup_failed: t("loginErrSignupFailed"),
+    auth_callback_failed: t("loginErrAuthCallback"),
+    network: t("loginErrNetwork"),
   };
 
   const errorMessage = params.error
-    ? (errorMessages[params.error] ?? "Something went wrong.")
+    ? (errorMap[params.error] ?? t("loginErrGeneric"))
     : null;
 
   return (
@@ -27,13 +29,16 @@ export default async function LoginPage({
       data-dark
       className="min-h-screen flex items-center justify-center bg-[#0A0A0A] text-[#F0EAE0] px-4 py-12 font-[family-name:var(--font-geist-sans)] antialiased relative overflow-hidden"
     >
-      {/* Gold radial glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,169,110,0.1),transparent_65%)]" />
       </div>
 
+      {/* Top-right language toggle */}
+      <div className="absolute top-4 right-4 z-10">
+        <LanguageToggle />
+      </div>
+
       <div className="w-full max-w-md space-y-6 relative">
-        {/* Brand */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-[#C9A96E] flex items-center justify-center shadow-[0_0_20px_rgba(201,169,110,0.25)]">
@@ -50,10 +55,8 @@ export default async function LoginPage({
               Atlas Loyalty
             </span>
           </Link>
-          <h1 className="mt-6 text-2xl font-bold text-[#F0EAE0]">
-            Welcome back
-          </h1>
-          <p className="mt-1 text-sm text-[#8A8070]">Business owner portal</p>
+          <h1 className="mt-6 text-2xl font-bold text-[#F0EAE0]">{t("loginTitle")}</h1>
+          <p className="mt-1 text-sm text-[#8A8070]">{t("loginSubtitle")}</p>
         </div>
 
         <div className="bg-[#161616] rounded-2xl border border-[#2A2520] p-8">
@@ -66,7 +69,7 @@ export default async function LoginPage({
           <form action={login} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-[#F0EAE0] mb-1.5">
-                Email address
+                {t("emailLabel")}
               </label>
               <input
                 name="email"
@@ -74,20 +77,20 @@ export default async function LoginPage({
                 required
                 autoFocus
                 autoComplete="off"
-                placeholder="you@business.com"
+                placeholder={t("emailPlaceholder")}
                 className="w-full rounded-xl bg-[#1E1E1E] border border-[#2A2520] px-3 py-2.5 text-sm placeholder:text-[#8A8070]/60 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/60 focus:border-transparent transition-shadow"
               />
             </div>
             <div>
               <label className="block text-sm font-medium text-[#F0EAE0] mb-1.5">
-                Password
+                {t("passwordLabel")}
               </label>
               <input
                 name="password"
                 type="password"
                 required
                 autoComplete="off"
-                placeholder="Your password"
+                placeholder={t("loginPasswordPlaceholder")}
                 className="w-full rounded-xl bg-[#1E1E1E] border border-[#2A2520] px-3 py-2.5 text-sm placeholder:text-[#8A8070]/60 focus:outline-none focus:ring-2 focus:ring-[#C9A96E]/60 focus:border-transparent transition-shadow"
               />
             </div>
@@ -95,18 +98,18 @@ export default async function LoginPage({
               type="submit"
               className="w-full rounded-xl bg-[#C9A96E] py-2.5 text-sm font-bold text-[#0A0A0A] hover:bg-[#d8bc85] transition-colors mt-2 shadow-[0_0_30px_rgba(201,169,110,0.2)]"
             >
-              Sign in →
+              {t("loginSubmit")}
             </button>
           </form>
         </div>
 
         <p className="text-center text-sm text-[#8A8070]">
-          New to Atlas Loyalty?{" "}
+          {t("loginBottomPrompt")}{" "}
           <Link
             href="/signup"
             className="font-semibold text-[#C9A96E] hover:text-[#d8bc85] transition-colors"
           >
-            Create your account
+            {t("loginBottomLink")}
           </Link>
         </p>
       </div>

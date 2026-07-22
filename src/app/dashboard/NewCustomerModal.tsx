@@ -43,11 +43,11 @@ export default function NewCustomerModal({
     >
       <div className="w-full max-w-sm bg-[#161616] border border-[#2A2520] rounded-2xl shadow-2xl p-6 space-y-5 text-[#F0EAE0]">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-[#F0EAE0]">New customer</h2>
+          <h2 className="text-lg font-semibold text-[#F0EAE0]">Nouveau client</h2>
           <button
             onClick={onClose}
             className="text-[#8A8070] hover:text-[#F0EAE0] transition-colors"
-            aria-label="Close"
+            aria-label="Fermer"
           >
             <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
               <path
@@ -62,7 +62,7 @@ export default function NewCustomerModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-[#F0EAE0] mb-1">
-              Full name
+              Nom complet
             </label>
             <input
               ref={nameRef}
@@ -77,7 +77,7 @@ export default function NewCustomerModal({
           </div>
           <div>
             <label className="block text-sm font-medium text-[#F0EAE0] mb-1">
-              Phone number
+              Numéro de téléphone
             </label>
             <input
               name="phone"
@@ -102,14 +102,14 @@ export default function NewCustomerModal({
               onClick={onClose}
               className="flex-1 rounded-lg border border-[#2A2520] bg-[#1E1E1E] py-2 text-sm font-medium text-[#8A8070] hover:text-[#F0EAE0] hover:bg-[#0A0A0A] transition-colors"
             >
-              Cancel
+              Annuler
             </button>
             <button
               type="submit"
               disabled={isPending}
               className="flex-1 rounded-lg bg-[#C9A96E] py-2 text-sm font-bold text-[#0A0A0A] hover:bg-[#E8D5B0] disabled:opacity-60 transition-colors"
             >
-              {isPending ? "Saving…" : "Add customer"}
+              {isPending ? "Enregistrement…" : "Ajouter le client"}
             </button>
           </div>
         </form>
